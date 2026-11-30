@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\RequestUsuario;
 use App\Services\UsuarioService;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UsuarioController extends Controller
 {
@@ -17,13 +18,17 @@ class UsuarioController extends Controller
     public function index()
     {
         $usuarios = $this->usuarioService->getAll();
+
         return response()->json($usuarios, 200);
     }
 
-    public function store(Request $request)
+    public function store(RequestUsuario $request)
     {
-        $data = $request->all();
+        $data = $request->validated();
+        $data['clave'] = Hash::make($data['clave']);
+
         $usuario = $this->usuarioService->create($data);
+
         return response()->json($usuario, 201);
     }
 
@@ -31,19 +36,24 @@ class UsuarioController extends Controller
     {
         $usuario = $this->usuarioService->getById($id);
 
-        if (!$usuario) {
+        if (! $usuario) {
             return response()->json(['message' => 'Usuario no encontrado'], 404);
         }
 
         return response()->json($usuario, 200);
     }
 
-    public function update(Request $request, int $id)
+    public function update(RequestUsuario $request, int $id)
     {
-        $data = $request->all();
+        $data = $request->validated();
+
+        if (array_key_exists('clave', $data)) {
+            $data['clave'] = Hash::make($data['clave']);
+        }
+
         $usuario = $this->usuarioService->update($id, $data);
 
-        if (!$usuario) {
+        if (! $usuario) {
             return response()->json(['message' => 'Usuario no encontrado'], 404);
         }
 
@@ -54,7 +64,7 @@ class UsuarioController extends Controller
     {
         $deleted = $this->usuarioService->delete($id);
 
-        if (!$deleted) {
+        if (! $deleted) {
             return response()->json(['message' => 'Usuario no encontrado'], 404);
         }
 

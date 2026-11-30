@@ -2,16 +2,16 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use App\Repositories\Interfaces\UsuarioRepositoryInterface;
+use App\Interfaces\UsuarioInterface;
 use App\Repositories\UsuarioRepository;
+use Illuminate\Support\ServiceProvider;
 
 class UsuarioServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
         $this->app->bind(
-            UsuarioRepositoryInterface::class,
+            UsuarioInterface::class,
             UsuarioRepository::class
         );
     }
