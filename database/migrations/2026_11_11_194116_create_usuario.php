@@ -11,22 +11,22 @@ return new class extends Migration
      */
     public function up(): void
     {
- Schema::create('usuarios', function (Blueprint $table) {
-    $table->id('id_usuario');
-    $table->string('nombre');
-    $table->string('documento');
-    $table->string('usuario');
-    $table->string('clave');
-    $table->string('rol');
-    $table->boolean('activo');
-    $table->timestamps();
-    $table->softDeletes();
-   
-});
+        Schema::create('usuarios', function (Blueprint $table) {
+            $table->id('id_usuario');
+            $table->string('nombre');
+            $table->string('documento');
+            $table->string('usuario');
+            $table->string('clave');
+            $table->string('rol');
+            $table->boolean('activo');
+            $table->timestamps();
+            $table->softDeletes();
+
+        });
     }
 
-    public function  down():  void 
+    public function down(): void
     {
-        schema::dropIfErxists("usuario");
+        Schema::dropIfExists('usuarios');
     }
 };

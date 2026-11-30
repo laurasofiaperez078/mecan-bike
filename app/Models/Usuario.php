@@ -2,30 +2,52 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use App\Models\OrdenServicio;
-use App\Models\MovimientoInventario;
-use App\Models\Venta;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class Usuario extends Model
+class Usuario extends Authenticatable implements JWTSubject
 {
-    use HasFactory;
+    use SoftDeletes;
 
     protected $table = 'usuarios';
 
+    protected $primaryKey = 'id_usuario';
+
     protected $fillable = [
         'nombre',
-        'email',
-        'password',
+        'documento',
+        'usuario',
+        'clave',
         'rol',
-        'telefono',
-        'estado'
+        'activo',
     ];
 
     protected $hidden = [
-        'password',
+        'clave',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'activo' => 'boolean',
+        ];
+    }
+
+    public function getAuthPasswordName(): string
+    {
+        return 'clave';
+    }
+
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims(): array
+    {
+        return [];
+    }
 
     public function ordenesServicio()
     {
